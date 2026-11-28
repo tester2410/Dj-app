@@ -222,7 +222,7 @@ export async function getRoomView(code: string, memberToken: string | null) {
   };
 }
 
-export async function createRoom(input: { name: unknown; hostName: unknown; deadline: unknown }) {
+export async function createRoom(input: { name?: unknown; hostName?: unknown; deadline?: unknown }) {
   if (!allow("create", 8, 10 * 60_000)) throw new RoomError("Too many rooms were just opened. Wait a few minutes.", 429);
   const name = cleanText(input.name, "a room name", 60, true);
   const hostName = cleanText(input.hostName, "your name", 40, true);

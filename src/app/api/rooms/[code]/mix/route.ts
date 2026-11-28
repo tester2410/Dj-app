@@ -11,7 +11,8 @@ export async function GET(request: Request, context: Context) {
     const mix = await readMix(normalized);
     const download = new URL(request.url).searchParams.get("download") === "1";
     const filename = `Remix-Room-${mix.code}.m4a`;
-    const size = mix.bytes.length;
+    const bytes = new Uint8Array(mix.bytes);
+    const size = bytes.length;
     const headers = {
       "Content-Type": mix.mime,
       "Accept-Ranges": "bytes",
@@ -28,7 +29,7 @@ export async function GET(request: Request, context: Context) {
         return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
       }
       const safeEnd = Math.min(end, size - 1);
-      const slice = mix.bytes.subarray(start, safeEnd + 1);
+      const slice = bytes.subarray(start, safeEnd + 1);
       return new Response(slice, {
         status: 206,
         headers: {
@@ -38,7 +39,7 @@ export async function GET(request: Request, context: Context) {
         },
       });
     }
-    return new Response(mix.bytes, { headers: { ...headers, "Content-Length": String(size) } });
+    return new Response(bytes, { headers: { ...headers, "Content-Length": String(size) } });
   } catch (error) {
     return fail(error);
   }
