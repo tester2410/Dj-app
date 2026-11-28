@@ -1,31 +1,16 @@
-# Daypiece
+# Remix Room
 
-A phone-first list for the day. Pieces sit in Morning, Afternoon, Evening, or Anytime, and on a list: Work, Errands, Home, or Personal. The list stays in this browser (`localStorage`). There is no account and nothing is uploaded.
+A phone-friendly room for a shared set. Friends join with a code and each person adds up to 7 songs. When the deadline hits, the room blends about a minute of each song into the next: tempos that already sit close are nudged together, the beats line up, and the bass hands off so the join stays clean. Everyone with the code can play the mix or download it.
 
-The same site installs on Android and iPhone. Add it to the home screen and it opens without the browser chrome.
+Only add music you have the right to share with the room. The practice set is four original grooves, so you can hear the handoff without uploading anything.
 
-## Run locally
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:4178](http://127.0.0.1:4178). The dev server listens on `0.0.0.0` port `4178`.
+Open the app on port 4178. Create a room, or choose **Play a practice blend**.
 
-```bash
-npm test
-npm run lint
-npm run build
-npm start
-```
-
-`npm start` serves the production build on the same port. The service worker registers only in production, so dev refresh is not stuck on a cached page.
-
-## On a phone
-
-**Android (Chrome).** Open the Chrome menu, then Install app or Add to Home screen. The home-screen app shares Chrome’s saved list.
-
-**iPhone (Safari).** Tap Share, then Add to Home Screen. The home-screen app keeps its own list, separate from the Safari tab.
-
-The Phone tab in the app repeats these steps. On a computer it shows both. If the browser offers an install prompt, an Install button appears there.
+The dev server stores rooms in a local Postgres-compatible database under `data/`. A published copy uses its own Postgres database when one is configured.

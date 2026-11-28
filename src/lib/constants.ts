@@ -1,0 +1,10 @@
+export const SONGS_PER_MEMBER = 7;
+export const MAX_MEMBERS = 6;
+export const MAX_SONG_BYTES = 8 * 1024 * 1024;
+export const MIN_SONG_SECONDS = 8;
+export const MAX_SONG_SECONDS = 6 * 60;
+export const DECODE_SECONDS = 120;
+export const HOOK_SECONDS = 72;
+export const SAMPLE_RATE = 44100;
+export const STORAGE_BYTE_BUDGET = 180 * 1024 * 1024;
+export const MAX_ROOMS = 10;

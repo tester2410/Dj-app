@@ -1,5 +1,5 @@
-import { DaypieceApp } from "@/components/daypiece-app"
+import { HomeScreen } from "@/components/home-screen";
 
-export default function Home() {
-  return <DaypieceApp />
+export default function Page() {
+  return <HomeScreen />;
 }
